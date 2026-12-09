@@ -1,6 +1,8 @@
-# one-way
+# ESP
 
-One job, one way. A rule, a skill and a test base class of about 120 lines that keep a codebase written by coding agents from doing the same job in several ways.
+Electronic stability for codebases that agents write: a rule, a skill and a test base class of about 120 lines that keep a codebase from doing the same job in several ways.
+
+A car's ESP (Electronic Stability Program) compares where the driver steers with where the car goes, and when the car starts to drift, it brakes one wheel to bring it back. A guard here compares the code with the one way a job is done, and goes red when the code drifts from it. Like ESP, it corrects and does not take the wheel, and like ESP, it has an off switch for the driver who drifts on purpose: an `allow` entry, or a deliberate bypass that review sees.
 
 ## The problem
 

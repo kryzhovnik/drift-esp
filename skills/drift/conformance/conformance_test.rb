@@ -9,7 +9,7 @@ require "tmpdir"
 require "minitest/autorun"
 
 HERE = __dir__
-REPO = Dir.mktmpdir("one-way-conformance")
+REPO = Dir.mktmpdir("drift-esp-conformance")
 FileUtils.cp_r(File.join(HERE, "fixture", "."), REPO)
 system("git", "init", "--quiet", REPO, exception: true)
 FileUtils.mkdir_p(File.join(REPO, "skipped"))
