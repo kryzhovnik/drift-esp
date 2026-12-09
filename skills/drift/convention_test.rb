@@ -4,7 +4,7 @@ require "minitest"
 require "open3"
 require "pathname"
 
-# Base class for drift guards (RULE.md): source-scanning tests that go red when
+# Base class for drift guards (the Drift rule): source-scanning tests that go red when
 # the old way of doing a job comes back. Each guard also checks that its scope,
 # its exceptions and its canonical way still exist and that its pattern still
 # catches the old way, so a guard fails once the feature it protects is gone and
