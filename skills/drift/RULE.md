@@ -1,0 +1,9 @@
+## Drift
+
+Agents copy the code they read, so a second way of doing one thing breeds a third. **Drift** is that state: one job (an error reply, a config value, a table cell's classes, a client for one endpoint) done two or more ways. A change that meets drift in what it touches ends with one way: it converges every site in the same series of commits and adds a **guard**, a source-scanning test that goes red on the old way (or, when the old way is behaviour a source scan cannot see, a test that does). A convergence is done when the old way cannot come back. This includes drift the change itself creates: a new way of doing a job replaces the old one at every site in the same series of commits, or the change keeps the old way. When converging outgrows the task, the change follows the most common existing way and files an item in the project's architecture TODO with `path:line` evidence.
+
+A guard also fails when its scope, its canonical way or one of its exceptions no longer exists, and when its pattern misses its own example of the old way, so it dies with the feature it protects. It catches the way an agent would copy from nearby code; a deliberate bypass (`public_send(:dep)`, pattern matching, a reader on the next line) is for review, so a guard's regex stays as narrow as the accidental copy. When a rule needs the structure of the code (the body of a `rescue`, a call split over lines), it belongs to the language's linter as a custom rule, not to a guard.
+
+Guards live in `test/conventions/` on a `ConventionTest` base class, and the architecture TODO in `docs/architecture/TODO.md`, unless the project's `AGENTS.md` names other places. `/drift` scans recent work or one area for drift and audits the guards.
+
+A rule about which layer or component may know about which is a boundary, not drift: it belongs to the project's architecture checker, not to a guard.

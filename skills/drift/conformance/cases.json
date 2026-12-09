@@ -1,0 +1,192 @@
+[
+  {
+    "name": "a guard holds",
+    "why": "An allowed file may hold the old way; nothing else in the scope does.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": [],
+    "old_way": []
+  },
+  {
+    "name": "every site of the old way is reported",
+    "why": "Each match is one site at the line where the match starts: two matches in one file, one on line 1.",
+    "guard": {
+      "scope": ["app/**/*.rb"],
+      "allow": ["app/models/llm.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": "RubyLLM\\.chat\\(",
+      "example": ["response = RubyLLM.chat(model: MODEL)"]
+    },
+    "problems": [],
+    "old_way": ["app/jobs/digest_job.rb:1", "app/jobs/digest_job.rb:3", "app/models/translator.rb:3"]
+  },
+  {
+    "name": "without allow the canonical home is a site too",
+    "why": "allow is the only way to leave a file out.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": [],
+    "old_way": ["app/javascript/uuid.js:2"]
+  },
+  {
+    "name": "globs match zero directories and braces",
+    "why": "**/ matches no directory at all (app/application.rb); {a,b} is an alternation.",
+    "guard": {
+      "scope": ["app/**/application.rb", "app/models/{summary,llm}.rb"],
+      "allow": ["app/models/llm.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": "RubyLLM\\.chat\\(",
+      "example": ["response = RubyLLM.chat(model: MODEL)"]
+    },
+    "problems": [],
+    "old_way": []
+  },
+  {
+    "name": "an ignored file is never read",
+    "why": "The harness writes skipped/copy.rb with the old way; .gitignore hides it, so its glob matches nothing.",
+    "guard": {
+      "scope": ["app/models/summary.rb", "skipped/**/*.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": "RubyLLM\\.chat\\(",
+      "example": ["response = RubyLLM.chat(model: MODEL)"]
+    },
+    "problems": ["scope_gone"],
+    "old_way": []
+  },
+  {
+    "name": "a scope glob that matches nothing",
+    "why": "Each glob of the scope must match a file, not only the scope as a whole.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js", "app/services/**/*.js"],
+      "allow": ["app/javascript/uuid.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": ["scope_gone"],
+    "old_way": []
+  },
+  {
+    "name": "the canonical way is gone",
+    "why": "A guard whose right way no longer exists protects nothing.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js"],
+      "canonical": ["app/javascript/uuid.js", "export function randomId\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": ["canonical_gone"],
+    "old_way": []
+  },
+  {
+    "name": "an allow glob that leaves out nothing",
+    "why": "An entry with a glob character is a glob; it must remove at least one file of the scope.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js", "lib/**/*.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": ["allow_unused"],
+    "old_way": []
+  },
+  {
+    "name": "an allow path outside the scope",
+    "why": "An entry without a glob character is one file; it must be in the scope.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js", "lib/legacy/client.rb"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": ["allow_outside_scope"],
+    "old_way": []
+  },
+  {
+    "name": "an allow path that holds no old way",
+    "why": "An exception for a file that has nothing to excuse is stale.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js", "app/javascript/tabs.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.randomUUID()"]
+    },
+    "problems": ["allow_clean"],
+    "old_way": []
+  },
+  {
+    "name": "a guard without an example",
+    "why": "The example is required.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": []
+    },
+    "problems": ["no_example"],
+    "old_way": []
+  },
+  {
+    "name": "the pattern misses its own example",
+    "why": "A pattern that cannot catch the old way it names catches nothing.",
+    "guard": {
+      "scope": ["app/javascript/**/*.js"],
+      "allow": ["app/javascript/uuid.js"],
+      "canonical": ["app/javascript/uuid.js", "export function uuid\\b"],
+      "forbidden": "crypto\\.randomUUID\\b",
+      "example": ["const tabId = crypto.getRandomValues(bytes)"]
+    },
+    "problems": ["example_missed"],
+    "old_way": []
+  },
+  {
+    "name": "^ anchors to the start of any line",
+    "why": "^ and $ are line anchors; a match may span lines through \\n; the site is the line where it starts.",
+    "guard": {
+      "scope": ["app/**/*.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": "^[ \\t]*rescue\\b.*\\n[ \\t]*Rails\\.logger\\.error",
+      "example": ["  rescue => e\n    Rails.logger.error(e.message)"]
+    },
+    "problems": [],
+    "old_way": ["app/models/feed.rb:4"]
+  },
+  {
+    "name": "the dot stops at a newline",
+    "why": "Without a flag . matches no newline, so this pattern finds nothing across lines.",
+    "guard": {
+      "scope": ["app/**/*.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": "rescue\\b.*?logger\\.error",
+      "example": ["rescue => e; logger.error(e)"]
+    },
+    "problems": [],
+    "old_way": []
+  },
+  {
+    "name": "the s flag lets the dot cross lines",
+    "why": "A pattern given as {source, flags: \"s\"} matches newlines with . (Ruby /m, JavaScript and Python s).",
+    "guard": {
+      "scope": ["app/**/*.rb"],
+      "canonical": ["app/models/llm.rb", "def self\\.chat\\b"],
+      "forbidden": {"source": "rescue\\b.*?logger\\.error", "flags": "s"},
+      "example": ["rescue => e\n  logger.error(e)"]
+    },
+    "problems": [],
+    "old_way": ["app/models/feed.rb:4"]
+  }
+]
