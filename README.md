@@ -1,8 +1,8 @@
-# ESP
+# driftnet
 
-Electronic stability for codebases that agents write: a rule, a skill and a test base class of about 120 lines that keep a codebase from doing the same job in several ways.
+A net for the old way: a rule, a skill and a test base class of about 120 lines that keep a codebase from doing the same job in several ways.
 
-A car's ESP (Electronic Stability Program) compares where the driver steers with where the car goes, and when the car starts to drift, it brakes one wheel to bring it back. A guard here compares the code with the one way a job is done, and goes red when the code drifts from it. Like ESP, it corrects and does not take the wheel, and like ESP, it has an off switch for the driver who drifts on purpose: an `allow` entry, or a deliberate bypass that review sees.
+A custom linter rule is a harpoon: it hits exactly what you aim it at, and it takes real work to write. A guard is a drift net: a regex inside a test, crude and cheap, and it takes anything that is text. It does not go looking. It hangs where the code was cleaned up, and the old way swims into it. The agent that cleaned up the code writes the guard itself. A net has holes: an `allow` entry is one made on purpose, and a deliberate bypass gets through for review to see.
 
 ## The problem
 
